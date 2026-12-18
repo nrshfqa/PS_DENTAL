@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dentist Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/dentist-db.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>Dentist Dashboard</h2>
+        <ul>
+            <li><a href="#profile">Profile</a></li>
+            <li><a href="#status-cards">Status Overview</a></li>
+            <li><a href="#availability">Add Availability</a></li>
+            <li><a href="#appointments">Appointments</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+        <!-- Header Section -->
+        <div class="header">
+            <h1>Welcome, Dentist</h1>
+            <div class="date-user-container">
+                <p>Today's Date: <span id="current-date"></span></p>
+                <div class="user-menu">
+                    <i class="icon-user"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Section -->
+        <div id="profile" class="section">
+            <h2>Profile Information</h2>
+            <p><strong>Dentist ID:</strong> <!-- PHP to echo Dentist ID --></p>
+            <p><strong>Email:</strong> <!-- PHP to echo Email --></p>
+        </div>
+
+        <!-- Status Cards -->
+        <div id="status-cards" class="section">
+            <div class="status-cards">
+                <div class="card">
+                    <h2><!-- PHP to echo Doctor Count --></h2>
+                    <p>Doctors</p>
+                </div>
+                <div class="card">
+                    <h2><!-- PHP to echo New Bookings --></h2>
+                    <p>New Bookings</p>
+                </div>
+                <div class="card">
+                    <h2><!-- PHP to echo Today's Appointments --></h2>
+                    <p>Today's Sessions</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Availability Section -->
+        <div id="availability" class="section">
+            <h2>Add Availability</h2>
+            <button id="restoreBtn">Restore Slot</button>
+            <p class="notes">Notes: Ensure the time slots are correct before restoring.</p>
+        </div>
+
+        <!-- Appointment Status Overview -->
+        <div class="section">
+            <h2>Appointments Status Overview</h2>
+            <div class="chart-container">
+                <canvas id="appointmentChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Scheduled Patients -->
+        <div id="appointments" class="section">
+            <h2>Scheduled Patients</h2>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Appointment ID</th>
+                        <th>Patient Name</th>
+                        <th>Appointment Time</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- PHP to echo scheduled appointments -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Set current date
+        document.getElementById('current-date').innerText = new Date().toISOString().split('T')[0];
+
+        // Chart.js configuration
+        const ctx = document.getElementById('appointmentChart').getContext('2d');
+        const appointmentChart = new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: ['Pending', 'Completed', 'Cancelled'],
+                datasets: [{
+                    data: [10, 20, 5], // Replace with dynamic PHP data
+                    backgroundColor: ['#ffcc00', '#4caf50', '#f44336'],
+                    borderColor: ['#fff', '#fff', '#fff'],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                }
+            }
+        });
+
+        // Placeholder for restore functionality
+        document.getElementById('restoreBtn').addEventListener('click', () => {
+            alert('Restore slot functionality to be implemented.');
+        });
+    </script>
+</body>
+</html>
